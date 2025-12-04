@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎸</text></svg>">
+    
+    <!-- Viewport -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+    
+    <!-- SEO Meta Tags -->
+    <meta name="description" content="감정 기반 영어 학습 앱 - 음악과 감정으로 배우는 자연스러운 영어" />
+    <meta name="keywords" content="영어학습, 팝송, 발음연습, 감정기반학습, English, 음악영어" />
+    <meta name="author" content="English!Rock Team" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="🎸 English!Rock - 감정 기반 영어 학습" />
+    <meta property="og:description" content="음악과 감정으로 배우는 새로운 영어 학습 경험" />
+    <meta property="og:url" content="https://englishrock.app" />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="🎸 English!Rock - 감정 기반 영어 학습" />
+    <meta name="twitter:description" content="음악과 감정으로 배우는 새로운 영어 학습 경험" />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#667eea" />
+    <meta name="msapplication-TileColor" content="#667eea" />
+    
+    <!-- Apple Touch Icon -->
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <meta name="apple-mobile-web-app-title" content="English!Rock" />
+    
+    <title>🎸 English!Rock - 감정 기반 영어 학습</title>
+    
+    <!-- Pretendard 폰트 -->
+    <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+    
+    <style>
+      /* Reset & Base */
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      
+      body {
+        margin: 0;
+        padding: 0;
+        overflow-x: hidden;
+        overflow-y: auto;
+        font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+          'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue', sans-serif;
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        font-feature-settings: 'kern' 1;
+        text-rendering: optimizeLegibility;
+      }
+      
+      /* 로딩 화면 */
+      #loading {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 9999;
+        transition: opacity 0.5s ease, visibility 0.5s ease;
+      }
+      
+      #loading.hidden {
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      
+      .loading-content {
+        text-align: center;
+        animation: fadeInUp 0.6s ease;
+      }
+      
+      .loading-logo {
+        font-size: 80px;
+        animation: bounce 1.5s ease-in-out infinite;
+        filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.2));
+      }
+      
+      .loading-text {
+        color: #1d1d1f;
+        font-size: 32px;
+        font-weight: bold;
+        margin-top: 25px;
+        letter-spacing: -0.5px;
+      }
+      
+      .loading-subtitle {
+        color: rgba(0, 0, 0, 0.6);
+        font-size: 16px;
+        font-weight: 500;
+        margin-top: 12px;
+        letter-spacing: 0.5px;
+      }
+      
+      .loading-spinner {
+        margin-top: 30px;
+        width: 50px;
+        height: 50px;
+        border: 4px solid rgba(0, 0, 0, 0.1);
+        border-top-color: #ff9500;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+      
+      /* 에러 화면 */
+      #error {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 10000;
+        padding: 20px;
+        text-align: center;
+      }
+      
+      #error.show {
+        display: flex;
+      }
+      
+      .error-icon {
+        font-size: 64px;
+        margin-bottom: 20px;
+      }
+      
+      .error-title {
+        color: #1d1d1f;
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 12px;
+      }
+      
+      .error-message {
+        color: rgba(0, 0, 0, 0.6);
+        font-size: 16px;
+        line-height: 1.6;
+        max-width: 400px;
+      }
+      
+      .error-button {
+        margin-top: 25px;
+        padding: 12px 30px;
+        background: #ff9500;
+        color: #ffffff;
+        border: none;
+        border-radius: 25px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+      }
+      
+      .error-button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      
+      /* 애니메이션 */
+      @keyframes bounce {
+        0%, 100% {
+          transform: translateY(0) scale(1);
+        }
+        50% {
+          transform: translateY(-20px) scale(1.05);
+        }
+      }
+      
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      
+      /* 반응형 */
+      @media (max-width: 768px) {
+        .loading-logo {
+          font-size: 64px;
+        }
+        .loading-text {
+          font-size: 28px;
+        }
+        .loading-subtitle {
+          font-size: 14px;
+        }
+        .error-title {
+          font-size: 20px;
+        }
+        .error-message {
+          font-size: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- 로딩 화면 -->
+    <div id="loading">
+      <div class="loading-content">
+        <div class="loading-logo">🎸</div>
+        <div class="loading-text">English!Rock</div>
+        <div class="loading-subtitle">감정으로 배우는 영어</div>
+        <div class="loading-spinner"></div>
+      </div>
+    </div>
+    
+    <!-- 에러 화면 -->
+    <div id="error">
+      <div class="error-icon">⚠️</div>
+      <div class="error-title">앗! 문제가 발생했어요</div>
+      <div class="error-message">
+        앱을 불러오는 중 오류가 발생했습니다.<br>
+        페이지를 새로고침하거나 잠시 후 다시 시도해주세요.
+      </div>
+      <button class="error-button" onclick="location.reload()">
+        다시 시도하기
+      </button>
+    </div>
+    
+    <!-- React Root -->
+    <div id="root"></div>
+    
+    <!-- Main Script -->
+    <script type="module" src="/src/main.jsx"></script>
+    
+    <!-- Loading & Error Handler -->
+    <script>
+      (function() {
+        const loadingEl = document.getElementById('loading');
+        const errorEl = document.getElementById('error');
+        let loadTimeout;
+        
+        // 로딩 타임아웃 설정 (10초)
+        loadTimeout = setTimeout(() => {
+          console.error('Loading timeout');
+          showError();
+        }, 10000);
+        
+        // 앱 로드 완료 시
+        window.addEventListener('load', () => {
+          clearTimeout(loadTimeout);
+          setTimeout(() => {
+            hideLoading();
+          }, 800);
+        });
+        
+        // React 앱이 마운트되면 호출
+        window.__ENGLISH_ROCK_LOADED__ = function() {
+          clearTimeout(loadTimeout);
+          setTimeout(() => {
+            hideLoading();
+          }, 500);
+        };
+        
+        // 에러 발생 시
+        window.addEventListener('error', (event) => {
+          console.error('Runtime error:', event.error);
+          if (!document.getElementById('root').hasChildNodes()) {
+            showError();
+          }
+        });
+        
+        // 로딩 화면 숨기기
+        function hideLoading() {
+          if (loadingEl) {
+            loadingEl.classList.add('hidden');
+            setTimeout(() => {
+              loadingEl.style.display = 'none';
+            }, 500);
+          }
+        }
+        
+        // 에러 화면 표시
+        function showError() {
+          if (loadingEl) {
+            loadingEl.style.display = 'none';
+          }
+          if (errorEl) {
+            errorEl.classList.add('show');
+          }
+        }
+        
+        // 성능 모니터링
+        if ('PerformanceObserver' in window) {
+          try {
+            const observer = new PerformanceObserver((list) => {
+              for (const entry of list.getEntries()) {
+                console.log('Performance:', entry.name, entry.duration.toFixed(2) + 'ms');
+              }
+            });
+            observer.observe({ entryTypes: ['measure', 'navigation'] });
+          } catch (e) {
+            console.warn('Performance monitoring failed:', e);
+          }
+        }
+      })();
+    </script>
+  </body>
+</html>
+
